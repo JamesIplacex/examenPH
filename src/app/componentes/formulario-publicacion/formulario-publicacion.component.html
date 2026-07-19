@@ -1,0 +1,99 @@
+<form
+  [formGroup]="formularioPublicacion"
+  (ngSubmit)="enviarFormulario()">
+
+  <ion-list>
+
+    <ion-item>
+      <ion-input
+        label="Título"
+        labelPlacement="stacked"
+        placeholder="Ingrese el titulo"
+        formControlName="titulo">
+      </ion-input>
+    </ion-item>
+
+    @if(formularioPublicacion.get('titulo')?.touched &&
+        formularioPublicacion.get('titulo')?.hasError('required')){
+      <div class="mensaje-error">
+        El titulo es obligatorio.
+      </div>
+    }
+
+    @if(formularioPublicacion.get('titulo')?.touched &&
+        formularioPublicacion.get('titulo')?.hasError('minlength')){
+      <div class="mensaje-error">
+        El titulo debe tener minimo 5 caracteres.
+      </div>
+    }
+
+    <ion-item>
+
+      <ion-textarea
+        label="Descripcion"
+        labelPlacement="stacked"
+        formControlName="descripcion"
+        placeholder="Ingrese la descripcion de la publicacion"
+        rows="5"
+        [autoGrow]="true">
+      </ion-textarea>
+
+    </ion-item>
+
+    @if(formularioPublicacion.get('descripcion')?.touched &&
+        formularioPublicacion.get('descripcion')?.hasError('required')){
+      <div class="mensaje-error">
+        La descripcion es obligatoria.
+      </div>
+    }
+
+    @if(formularioPublicacion.get('descripcion')?.touched &&
+        formularioPublicacion.get('descripcion')?.hasError('minlength')){
+      <div class="mensaje-error">
+        La descripcion debe tener minimo 20 caracteres.
+      </div>
+    }
+
+  </ion-list>
+
+  <div class="contenedor-fotografia">
+
+    <ion-button
+      type="button"
+      color="medium"
+      (click)="capturaFoto()">
+
+      <ion-icon
+        slot="start"
+        name="camera-outline">
+      </ion-icon>
+
+      Fotografia
+
+    </ion-button>
+
+    @if(foto){
+
+      <ion-img [src]="foto" alt="Foto de la publicacion"></ion-img>
+
+    }
+
+  </div>
+
+  @if(formularioEnviado && !foto){
+
+    <div class="mensaje-error">
+      Debe capturar una fotografia.
+    </div>
+
+  }
+
+  <ion-button
+    expand="block"
+    type="submit">
+
+    Guardar
+
+  </ion-button>
+
+</form>

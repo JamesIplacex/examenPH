@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/publicacion">
+      </ion-back-button>
+    </ion-buttons>
+
+    <ion-title>
+      Publicacion
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <app-formulario-publicacion
+    (guardar)="guardarPublicacion($event)">
+  </app-formulario-publicacion>
+
+</ion-content>

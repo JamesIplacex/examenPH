@@ -1,0 +1,38 @@
+<ion-item lines="full">
+
+  <ion-thumbnail slot="start">
+    <ion-img
+      [src]="publicacion.foto"
+      [alt]="publicacion.titulo">
+    </ion-img>
+  </ion-thumbnail>
+
+  <ion-label>
+
+    <h2>{{ publicacion.titulo }}</h2>
+
+    <p class="descripcion">
+      {{ publicacion.descripcion }}
+    </p>
+
+    <p>
+      {{ publicacion.fecha | formatoFecha }}
+    </p>
+
+  </ion-label>
+
+  <ion-button
+    fill="clear"
+    slot="end"
+    color="danger"
+    aria-label="Eliminar publicación"
+    (click)="autorizarEliminar()">
+
+    <ion-icon
+      slot="icon-only"
+      name="trash-outline">
+    </ion-icon>
+
+  </ion-button>
+
+</ion-item>

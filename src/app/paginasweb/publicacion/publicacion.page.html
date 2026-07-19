@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title class="ion-text-center">
+      Publicaciones
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (publicaciones.length > 0) {
+  <ion-list>
+    @for (publicacion of publicaciones; track publicacion.id) {
+      <app-tarjeta-publicacion
+        [publicacion]="publicacion"
+        (eliminar)="confirmarEliminacion($event)">
+      </app-tarjeta-publicacion>
+    }
+  </ion-list>
+  }
+  @if (publicaciones.length === 0) {
+    <div class="sin-publicaciones">
+
+    <ion-icon name="newspaper-outline"></ion-icon>
+
+    <h2>No existen publicaciones</h2>
+
+    <p>
+      Presiona el botón + para crear el primer aviso.
+    </p>
+
+  </div>
+  }
+
+  <ion-fab
+    vertical="bottom"
+    horizontal="end"
+    slot="fixed">
+
+    <ion-fab-button routerLink="/crear-publicacion">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+
+  </ion-fab>
+
+</ion-content>
